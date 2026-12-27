@@ -10,9 +10,14 @@ EXCUSE = (
 
 
 def main() -> None:
+    if not 1 <= len(EXCUSE) <= 140:
+        raise ValueError(f"entry must be 1 to 140 characters, got {len(EXCUSE)}")
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
-    (output_dir / "entry.txt").write_text(EXCUSE, encoding="utf-8")
+    target = output_dir / "entry.txt"
+    staging = output_dir / ".entry.txt.tmp"
+    staging.write_text(EXCUSE, encoding="utf-8")
+    staging.replace(target)
     print(EXCUSE)
 
 
