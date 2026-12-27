@@ -1,4 +1,7 @@
-"""One-line excuse for the make.fun forgotten-password bounty."""
+"""One-line excuse for the make.fun forgotten-password bounty.
+
+Writes the exact entry to entry.txt in MAKEFUN_OUTPUT_DIR (default /output).
+"""
 
 import os
 from pathlib import Path
